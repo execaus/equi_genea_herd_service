@@ -2,8 +2,8 @@ package db
 
 import (
 	"context"
+	"equi_genea_herd_service/config"
 	"fmt"
-	"grpc-service-template/config"
 
 	"github.com/jackc/pgx/v5"
 )

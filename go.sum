@@ -1,12 +1,6 @@
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/execaus/equi_genea_api_contracts v1.31.0 h1:bJCEQuq+fAO4ZZtTG+yxTFHWEUWoR3k3EX1uDQudZV4=
-github.com/execaus/equi_genea_api_contracts v1.31.0/go.mod h1:nvNjsTyVN9VUGw0yfS2Pu8QNKSYr6NiJFcjkuQXaR2I=
-github.com/execaus/equi_genea_api_contracts v1.31.1 h1:S7qbd3i38jJMS0kM7BctnkHYzoJebmkmVzTP3pRbE9k=
-github.com/execaus/equi_genea_api_contracts v1.31.1/go.mod h1:nvNjsTyVN9VUGw0yfS2Pu8QNKSYr6NiJFcjkuQXaR2I=
-github.com/execaus/equi_genea_api_contracts v1.31.2 h1:0MwTkRPF3ssvjr5hoJpfSAtqTHygts4hq0YdSTJIUkk=
-github.com/execaus/equi_genea_api_contracts v1.31.2/go.mod h1:nvNjsTyVN9VUGw0yfS2Pu8QNKSYr6NiJFcjkuQXaR2I=
 github.com/frankban/quicktest v1.14.6 h1:7Xjx+VpznH+oBnejlPUj8oUpdxnVs4f8XU8WnHkI4W8=
 github.com/frankban/quicktest v1.14.6/go.mod h1:4ptaffx2x8+WTWXmUCuVU6aPUX1/Mz7zb5vbUoiM6w0=
 github.com/fsnotify/fsnotify v1.9.0 h1:2Ml+OJNzbYCTzsxtv8vKSFD9PbJjmhYF14k/jKC7S9k=
