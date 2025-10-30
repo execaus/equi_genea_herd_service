@@ -17,5 +17,12 @@ LIMIT 1;
 SELECT *
 FROM herds
 WHERE account_id = $1
+  AND name ILIKE '%' || sqlc.arg(search)::text || '%'
 ORDER BY created_at DESC
 LIMIT $2 OFFSET $3;
+
+-- name: CountHerds :one
+SELECT COUNT(*) AS total_count
+FROM herds
+WHERE account_id = $1
+  AND name ILIKE '%' || sqlc.arg(search)::text || '%';

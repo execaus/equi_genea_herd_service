@@ -18,6 +18,45 @@ func NewHerdService(queries *db.Queries) *HerdService {
 	return &HerdService{queries: queries}
 }
 
+func (s *HerdService) GetHerdList(ctx context.Context, limit, page int32, search, accountID string) ([]models.Herd, int32, error) {
+	parsedAccountUUID, err := uuid.Parse(accountID)
+	if err != nil {
+		return nil, 0, fmt.Errorf("invalid accountID: %w", err)
+	}
+	pgAccountID := pgutil.UUIDToPgUUID(parsedAccountUUID)
+
+	offset := (page - 1) * limit
+
+	dbHerds, err := s.queries.ListHerds(ctx, db.ListHerdsParams{
+		AccountID: *pgAccountID,
+		Limit:     limit,
+		Offset:    offset,
+		Search:    search,
+	})
+	if err != nil {
+		return nil, 0, err
+	}
+
+	totalCount64, err := s.queries.CountHerds(ctx, db.CountHerdsParams{
+		AccountID: *pgAccountID,
+		Search:    search,
+	})
+	if err != nil {
+		return nil, 0, err
+	}
+
+	totalCount := int32(totalCount64)
+
+	herds := make([]models.Herd, len(dbHerds))
+	for i, dbHerd := range dbHerds {
+		var herd models.Herd
+		herd.LoadFromDB(&dbHerd)
+		herds[i] = herd
+	}
+
+	return herds, totalCount, nil
+}
+
 func (s *HerdService) CreateHerd(ctx context.Context, name string, accountID string, description *string) (*models.Herd, error) {
 	herdID := pgutil.UUIDToPgUUID(uuid.New())
 	parsedAccountUUID, err := uuid.Parse(accountID)

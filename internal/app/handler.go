@@ -11,8 +11,25 @@ type AccountHandler struct {
 	herdpb.UnimplementedHerdServiceServer
 }
 
-func (a *AccountHandler) CreateHerd(ctx context.Context, in *herdpb.CreateHerdRequest) (*herdpb.CreateHerdResponse, error) {
-	herd, err := a.service.CreateHerd(ctx, in.Name, in.AccountId, in.Description)
+func (h *AccountHandler) GetHerdList(ctx context.Context, in *herdpb.GetHerdListRequest) (*herdpb.GetHerdListResponse, error) {
+	herds, totalCount, err := h.service.GetHerdList(ctx, in.Limit, in.Page, in.Search, in.AccountId)
+	if err != nil {
+		return nil, err
+	}
+
+	pbHerds := make([]*herdpb.Herd, len(herds))
+	for i, herd := range herds {
+		pbHerds[i] = herd.ToHerdPB()
+	}
+
+	return &herdpb.GetHerdListResponse{
+		Herds:      pbHerds,
+		TotalCount: totalCount,
+	}, nil
+}
+
+func (h *AccountHandler) CreateHerd(ctx context.Context, in *herdpb.CreateHerdRequest) (*herdpb.CreateHerdResponse, error) {
+	herd, err := h.service.CreateHerd(ctx, in.Name, in.AccountId, in.Description)
 	if err != nil {
 		return nil, err
 	}

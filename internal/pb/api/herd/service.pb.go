@@ -125,6 +125,126 @@ func (x *CreateHerdResponse) GetHerd() *Herd {
 	return nil
 }
 
+type GetHerdListRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         int32                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	Search        string                 `protobuf:"bytes,3,opt,name=search,proto3" json:"search,omitempty"`
+	AccountId     string                 `protobuf:"bytes,4,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetHerdListRequest) Reset() {
+	*x = GetHerdListRequest{}
+	mi := &file_api_herd_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHerdListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHerdListRequest) ProtoMessage() {}
+
+func (x *GetHerdListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_herd_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHerdListRequest.ProtoReflect.Descriptor instead.
+func (*GetHerdListRequest) Descriptor() ([]byte, []int) {
+	return file_api_herd_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GetHerdListRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *GetHerdListRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *GetHerdListRequest) GetSearch() string {
+	if x != nil {
+		return x.Search
+	}
+	return ""
+}
+
+func (x *GetHerdListRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+type GetHerdListResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Herds         []*Herd                `protobuf:"bytes,1,rep,name=herds,proto3" json:"herds,omitempty"`
+	TotalCount    int32                  `protobuf:"varint,2,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetHerdListResponse) Reset() {
+	*x = GetHerdListResponse{}
+	mi := &file_api_herd_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHerdListResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHerdListResponse) ProtoMessage() {}
+
+func (x *GetHerdListResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_herd_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHerdListResponse.ProtoReflect.Descriptor instead.
+func (*GetHerdListResponse) Descriptor() ([]byte, []int) {
+	return file_api_herd_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GetHerdListResponse) GetHerds() []*Herd {
+	if x != nil {
+		return x.Herds
+	}
+	return nil
+}
+
+func (x *GetHerdListResponse) GetTotalCount() int32 {
+	if x != nil {
+		return x.TotalCount
+	}
+	return 0
+}
+
 var File_api_herd_service_proto protoreflect.FileDescriptor
 
 const file_api_herd_service_proto_rawDesc = "" +
@@ -137,10 +257,21 @@ const file_api_herd_service_proto_rawDesc = "" +
 	"account_id\x18\x03 \x01(\tR\taccountIdB\x0e\n" +
 	"\f_description\"6\n" +
 	"\x12CreateHerdResponse\x12 \n" +
-	"\x04herd\x18\x01 \x01(\v2\f.models.HerdR\x04herd2N\n" +
+	"\x04herd\x18\x01 \x01(\v2\f.models.HerdR\x04herd\"u\n" +
+	"\x12GetHerdListRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x16\n" +
+	"\x06search\x18\x03 \x01(\tR\x06search\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x04 \x01(\tR\taccountId\"Z\n" +
+	"\x13GetHerdListResponse\x12\"\n" +
+	"\x05herds\x18\x01 \x03(\v2\f.models.HerdR\x05herds\x12\x1f\n" +
+	"\vtotal_count\x18\x02 \x01(\x05R\n" +
+	"totalCount2\x92\x01\n" +
 	"\vHerdService\x12?\n" +
 	"\n" +
-	"CreateHerd\x12\x17.herd.CreateHerdRequest\x1a\x18.herd.CreateHerdResponseB\x0fZ\rapi/herd;herdb\x06proto3"
+	"CreateHerd\x12\x17.herd.CreateHerdRequest\x1a\x18.herd.CreateHerdResponse\x12B\n" +
+	"\vGetHerdList\x12\x18.herd.GetHerdListRequest\x1a\x19.herd.GetHerdListResponseB\x0fZ\rapi/herd;herdb\x06proto3"
 
 var (
 	file_api_herd_service_proto_rawDescOnce sync.Once
@@ -154,21 +285,26 @@ func file_api_herd_service_proto_rawDescGZIP() []byte {
 	return file_api_herd_service_proto_rawDescData
 }
 
-var file_api_herd_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_api_herd_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_api_herd_service_proto_goTypes = []any{
-	(*CreateHerdRequest)(nil),  // 0: herd.CreateHerdRequest
-	(*CreateHerdResponse)(nil), // 1: herd.CreateHerdResponse
-	(*Herd)(nil),               // 2: models.Herd
+	(*CreateHerdRequest)(nil),   // 0: herd.CreateHerdRequest
+	(*CreateHerdResponse)(nil),  // 1: herd.CreateHerdResponse
+	(*GetHerdListRequest)(nil),  // 2: herd.GetHerdListRequest
+	(*GetHerdListResponse)(nil), // 3: herd.GetHerdListResponse
+	(*Herd)(nil),                // 4: models.Herd
 }
 var file_api_herd_service_proto_depIdxs = []int32{
-	2, // 0: herd.CreateHerdResponse.herd:type_name -> models.Herd
-	0, // 1: herd.HerdService.CreateHerd:input_type -> herd.CreateHerdRequest
-	1, // 2: herd.HerdService.CreateHerd:output_type -> herd.CreateHerdResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	4, // 0: herd.CreateHerdResponse.herd:type_name -> models.Herd
+	4, // 1: herd.GetHerdListResponse.herds:type_name -> models.Herd
+	0, // 2: herd.HerdService.CreateHerd:input_type -> herd.CreateHerdRequest
+	2, // 3: herd.HerdService.GetHerdList:input_type -> herd.GetHerdListRequest
+	1, // 4: herd.HerdService.CreateHerd:output_type -> herd.CreateHerdResponse
+	3, // 5: herd.HerdService.GetHerdList:output_type -> herd.GetHerdListResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_api_herd_service_proto_init() }
@@ -184,7 +320,7 @@ func file_api_herd_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_herd_service_proto_rawDesc), len(file_api_herd_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

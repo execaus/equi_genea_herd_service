@@ -11,6 +11,25 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const countHerds = `-- name: CountHerds :one
+SELECT COUNT(*) AS total_count
+FROM herds
+WHERE account_id = $1
+  AND name ILIKE '%' || $2::text || '%'
+`
+
+type CountHerdsParams struct {
+	AccountID pgtype.UUID
+	Search    string
+}
+
+func (q *Queries) CountHerds(ctx context.Context, arg CountHerdsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countHerds, arg.AccountID, arg.Search)
+	var total_count int64
+	err := row.Scan(&total_count)
+	return total_count, err
+}
+
 const createHerd = `-- name: CreateHerd :one
 INSERT INTO herds (
     id,
@@ -72,6 +91,7 @@ const listHerds = `-- name: ListHerds :many
 SELECT id, name, description, account_id, created_at, updated_at
 FROM herds
 WHERE account_id = $1
+  AND name ILIKE '%' || $4::text || '%'
 ORDER BY created_at DESC
 LIMIT $2 OFFSET $3
 `
@@ -80,10 +100,16 @@ type ListHerdsParams struct {
 	AccountID pgtype.UUID
 	Limit     int32
 	Offset    int32
+	Search    string
 }
 
 func (q *Queries) ListHerds(ctx context.Context, arg ListHerdsParams) ([]Herd, error) {
-	rows, err := q.db.Query(ctx, listHerds, arg.AccountID, arg.Limit, arg.Offset)
+	rows, err := q.db.Query(ctx, listHerds,
+		arg.AccountID,
+		arg.Limit,
+		arg.Offset,
+		arg.Search,
+	)
 	if err != nil {
 		return nil, err
 	}

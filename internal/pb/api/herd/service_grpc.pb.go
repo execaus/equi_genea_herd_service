@@ -19,7 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	HerdService_CreateHerd_FullMethodName = "/herd.HerdService/CreateHerd"
+	HerdService_CreateHerd_FullMethodName  = "/herd.HerdService/CreateHerd"
+	HerdService_GetHerdList_FullMethodName = "/herd.HerdService/GetHerdList"
 )
 
 // HerdServiceClient is the client API for HerdService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type HerdServiceClient interface {
 	CreateHerd(ctx context.Context, in *CreateHerdRequest, opts ...grpc.CallOption) (*CreateHerdResponse, error)
+	GetHerdList(ctx context.Context, in *GetHerdListRequest, opts ...grpc.CallOption) (*GetHerdListResponse, error)
 }
 
 type herdServiceClient struct {
@@ -47,11 +49,22 @@ func (c *herdServiceClient) CreateHerd(ctx context.Context, in *CreateHerdReques
 	return out, nil
 }
 
+func (c *herdServiceClient) GetHerdList(ctx context.Context, in *GetHerdListRequest, opts ...grpc.CallOption) (*GetHerdListResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetHerdListResponse)
+	err := c.cc.Invoke(ctx, HerdService_GetHerdList_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // HerdServiceServer is the server API for HerdService service.
 // All implementations must embed UnimplementedHerdServiceServer
 // for forward compatibility.
 type HerdServiceServer interface {
 	CreateHerd(context.Context, *CreateHerdRequest) (*CreateHerdResponse, error)
+	GetHerdList(context.Context, *GetHerdListRequest) (*GetHerdListResponse, error)
 	mustEmbedUnimplementedHerdServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedHerdServiceServer struct{}
 
 func (UnimplementedHerdServiceServer) CreateHerd(context.Context, *CreateHerdRequest) (*CreateHerdResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateHerd not implemented")
+}
+func (UnimplementedHerdServiceServer) GetHerdList(context.Context, *GetHerdListRequest) (*GetHerdListResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetHerdList not implemented")
 }
 func (UnimplementedHerdServiceServer) mustEmbedUnimplementedHerdServiceServer() {}
 func (UnimplementedHerdServiceServer) testEmbeddedByValue()                     {}
@@ -104,6 +120,24 @@ func _HerdService_CreateHerd_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _HerdService_GetHerdList_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetHerdListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(HerdServiceServer).GetHerdList(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: HerdService_GetHerdList_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(HerdServiceServer).GetHerdList(ctx, req.(*GetHerdListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // HerdService_ServiceDesc is the grpc.ServiceDesc for HerdService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var HerdService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateHerd",
 			Handler:    _HerdService_CreateHerd_Handler,
+		},
+		{
+			MethodName: "GetHerdList",
+			Handler:    _HerdService_GetHerdList_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
