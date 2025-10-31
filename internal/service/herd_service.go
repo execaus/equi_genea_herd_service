@@ -18,7 +18,20 @@ func NewHerdService(queries *db.Queries) *HerdService {
 	return &HerdService{queries: queries}
 }
 
-func (s *HerdService) GetHerdList(ctx context.Context, limit, page int32, search, accountID string) ([]models.Herd, int32, error) {
+func (s *HerdService) GetHerdByID(ctx context.Context, id uuid.UUID) (*models.Herd, error) {
+	dbHerd, err := s.queries.GetHerdByID(ctx, *pgutil.UUIDToPgUUID(id))
+	if err != nil {
+		return nil, err
+	}
+
+	herd := &models.Herd{}
+
+	herd.LoadFromDB(&dbHerd)
+
+	return herd, nil
+}
+
+func (s *HerdService) GetHerdList(ctx context.Context, limit, page int32, search, accountID string) (herds []*models.Herd, totalCount int32, err error) {
 	parsedAccountUUID, err := uuid.Parse(accountID)
 	if err != nil {
 		return nil, 0, fmt.Errorf("invalid accountID: %w", err)
@@ -45,11 +58,13 @@ func (s *HerdService) GetHerdList(ctx context.Context, limit, page int32, search
 		return nil, 0, err
 	}
 
-	totalCount := int32(totalCount64)
+	totalCount = int32(totalCount64)
 
-	herds := make([]models.Herd, len(dbHerds))
+	var herd *models.Herd
+
+	herds = make([]*models.Herd, len(dbHerds))
 	for i, dbHerd := range dbHerds {
-		var herd models.Herd
+		herd = &models.Herd{}
 		herd.LoadFromDB(&dbHerd)
 		herds[i] = herd
 	}
